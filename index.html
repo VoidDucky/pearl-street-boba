@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pearl Street Boba</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 1.5rem;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 1rem;
+      line-height: 1.5;
+      color: #222;
+      background: #fff4e2;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.9rem 1rem;
+      margin-bottom: 1.5rem;
+      background: #fff;
+      border-bottom: 2px solid #c8dfc8;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.25rem;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    nav a {
+      color: #2f6f3e;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    h1 {
+      margin: 0 0 0.35rem;
+      font-size: 2rem;
+    }
+
+    h2 {
+      margin: 1.75rem 0 0.5rem;
+      font-size: 1.2rem;
+    }
+
+    p {
+      margin: 0 0 0.65rem;
+      max-width: 36rem;
+    }
+
+    ul {
+      margin: 0 0 0.75rem;
+      padding-left: 1.25rem;
+    }
+
+    .hero {
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(135deg, #dff5f0, #fff4cf);
+      border: 1px solid #9ad8cc;
+    }
+
+    .hero img {
+      display: block;
+      width: 100%;
+      max-width: 42rem;
+      height: 15rem;
+      margin-bottom: 1rem;
+      object-fit: cover;
+    }
+
+    .hero h2 {
+      margin-top: 0;
+    }
+
+    .hero-button {
+      display: inline-block;
+      padding: 0.6rem 1rem;
+      color: #fff;
+      background: #2f6f3e;
+      text-decoration: none;
+      border-radius: 4px;
+    }
+
+    .drink-images {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(14rem, 1fr));
+      gap: 1.25rem;
+      margin: 0.75rem 0 1.25rem;
+    }
+
+    .menu-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+      align-items: flex-start;
+      margin-top: 1rem;
+    }
+
+    .menu-block {
+      padding: 1.25rem;
+      background: #fff;
+      border: 1px solid #b9d9e3;
+      border-radius: 1rem;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+    }
+
+    .customize-box {
+      margin-top: 1.25rem;
+      padding: 1.25rem;
+      background: #fff8dc;
+      border: 1px solid #e7c56b;
+      border-radius: 1rem;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+    }
+
+    .customize-box h3 {
+      margin: 0 0 0.5rem;
+      color: #8a5a00;
+    }
+
+    .menu-block p {
+      font-weight: bold;
+    }
+
+    .price {
+      color: #2f6f3e;
+      font-weight: bold;
+    }
+
+    footer {
+      margin-top: 2.5rem;
+      padding-top: 1.25rem;
+      border-top: 2px solid #c8dfc8;
+      color: #444;
+      font-size: 0.9rem;
+    }
+
+    footer p {
+      margin-bottom: 0.35rem;
+    }
+
+    .boba-trail {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 0.7rem;
+      height: 0.7rem;
+      pointer-events: none;
+      border-radius: 50%;
+      z-index: 10;
+      opacity: 0.9;
+    }
+
+    .drink-images figure {
+      width: auto;
+      margin: 0;
+      padding-bottom: 0.75rem;
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .drink-images figure:hover {
+      transform: scale(1.03);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.14);
+    }
+
+    .drink-images img {
+      display: block;
+      width: 100%;
+      height: 10rem;
+      object-fit: cover;
+    }
+
+    .drink-images figcaption {
+      padding: 0.65rem 0.75rem 0;
+      font-size: 0.9rem;
+    }
+
+    .drink-images strong,
+    .drink-images span {
+      display: block;
+    }
+
+    .drink-images strong {
+      margin-bottom: 0.2rem;
+      font-size: 1rem;
+    }
+
+    .drink-images span {
+      color: #555;
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 38rem) {
+      .drink-images {
+        grid-template-columns: repeat(2, minmax(12rem, 1fr));
+      }
+
+      .menu-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    li {
+      margin-bottom: 0.25rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Pearl Street Boba</h1>
+    <nav aria-label="Main navigation">
+      <a href="#about">About</a>
+      <a href="#menu">Menu</a>
+      <a href="#hours">Hours</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero" aria-labelledby="hero-title">
+    <img src="images/hero.jpg" alt="A fresh boba tea drink">
+    <h2 id="hero-title">Fresh boba, made for your day.</h2>
+    <p>Grab a handcrafted tea with soft pearls, right near campus.</p>
+    <a class="hero-button" href="#menu">See the menu</a>
+  </section>
+
+  <h1>Pearl Street Boba</h1>
+  <p>Fresh boba tea near campus.</p>
+  <p>Owner: Kai</p>
+
+  <h2 id="about">About</h2>
+  <p>Small boba shop on Pearl Street and 4th. Fresh tea. Soft pearls. Fast orders.</p>
+
+  <h2 id="menu">Menu</h2>
+  <div class="drink-images" aria-label="Featured drinks">
+    <figure>
+      <img src="images/milk-tea.jpg" alt="Classic milk tea with boba">
+      <figcaption><strong>Classic milk tea</strong><span>Rich black tea, creamy milk, and chewy pearls.</span><span class="price">$5.50</span></figcaption>
+    </figure>
+    <figure>
+      <img src="images/brown-sugar-cup.jpg" alt="Brown sugar milk tea">
+      <figcaption><strong>Brown sugar milk tea</strong><span>Deep brown sugar flavor with a smooth finish.</span><span class="price">$6.00</span></figcaption>
+    </figure>
+    <figure>
+      <img src="images/taro.jpg" alt="Taro milk tea">
+      <figcaption><strong>Taro milk tea</strong><span>Sweet, mellow taro blended into a creamy tea.</span><span class="price">$6.00</span></figcaption>
+    </figure>
+    <figure>
+      <img src="images/strawberry.jpg" alt="Strawberry fruit tea">
+      <figcaption><strong>Strawberry fruit tea</strong><span>Bright strawberry flavor with refreshing green tea.</span><span class="price">$5.50</span></figcaption>
+    </figure>
+    <figure>
+      <img src="images/layered.jpg" alt="Layered boba tea">
+      <figcaption><strong>Layered tea</strong><span>A colorful, refreshing pick for a midday break.</span><span class="price">$5.75</span></figcaption>
+    </figure>
+  </div>
+  <div class="menu-row">
+    <section class="menu-block" aria-labelledby="drinks-title">
+      <p id="drinks-title">Drinks:</p>
+      <ul>
+        <li>Classic Milk Tea with Boba - $5.50</li>
+        <li>Brown Sugar Milk Tea - $6.00</li>
+        <li>Taro Milk Tea - $6.00</li>
+        <li>Matcha Latte with Boba - $6.25</li>
+        <li>Thai Tea - $5.75</li>
+        <li>Mango Green Tea - $5.50</li>
+        <li>Strawberry Fruit Tea - $5.50</li>
+        <li>Honey Lemon Green Tea - $5.25</li>
+        <li>Wintermelon Tea - $5.00</li>
+        <li>Oolong Milk Tea - $5.75</li>
+      </ul>
+    </section>
+
+    <section class="menu-block" aria-labelledby="toppings-title">
+      <p id="toppings-title">Toppings:</p>
+      <ul>
+        <li>Classic boba pearls - +$0.75</li>
+        <li>Brown sugar pearls - +$1.00</li>
+        <li>Lychee jelly - +$0.75</li>
+        <li>Aloe jelly - +$0.75</li>
+        <li>Pudding - +$0.75</li>
+      </ul>
+    </section>
+  </div>
+
+  <section class="customize-box" aria-labelledby="customize-title">
+    <h3 id="customize-title">Sweetness &amp; Ice</h3>
+    <ul>
+      <li>Sweetness: 0%, 30%, 50%, 70%, or 100%</li>
+      <li>Extra ice</li>
+      <li>Regular ice</li>
+      <li>Less ice</li>
+    </ul>
+  </section>
+
+  <h2 id="hours">Hours</h2>
+  <p>Mon-Wed: 11:00 AM - 8:00 PM</p>
+  <p>Thu-Fri: 11:00 AM - 9:00 PM</p>
+  <p>Sat: 12:00 PM - 9:00 PM</p>
+  <p>Sun: 12:00 PM - 7:00 PM</p>
+
+  <h2>Location</h2>
+  <p>418 Pearl Street</p>
+  <p>Across from the campus bookstore</p>
+  <p>Look for the green awning</p>
+
+  <h2>Deals</h2>
+  <p>Student discount on classic milk tea on weekday afternoons</p>
+
+  <h2 id="contact">Contact</h2>
+  <p>Email: kai@pearlstreetboba.example</p>
+  <p>Phone: (555) 014-2288</p>
+
+  <footer>
+    <p><strong>Pearl Street Boba</strong> · 418 Pearl Street</p>
+    <p>Open Mon-Wed 11 AM-8 PM, Thu-Fri 11 AM-9 PM, Sat 12-9 PM, Sun 12-7 PM</p>
+    <p>&copy; 2026 Pearl Street Boba. Fresh tea near campus.</p>
+  </footer>
+
+  <script>
+    const bobaColors = ['#2f6f3e', '#2d8ca8', '#f0a43c', '#7a65b8', '#d8a928'];
+    let bobaIndex = 0;
+
+    document.addEventListener('mousemove', (event) => {
+      const boba = document.createElement('span');
+      boba.className = 'boba-trail';
+      boba.style.backgroundColor = bobaColors[bobaIndex % bobaColors.length];
+      bobaIndex += 1;
+      document.body.appendChild(boba);
+
+      let x = event.clientX - 5;
+      let y = event.clientY - 5;
+      let velocityX = (Math.random() - 0.5) * 1.2;
+      let velocityY = -1.5;
+      const gravity = 0.12;
+      const startedAt = performance.now();
+
+      function fall(now) {
+        const age = now - startedAt;
+        velocityY += gravity;
+        x += velocityX;
+        y += velocityY;
+        boba.style.left = `${x}px`;
+        boba.style.top = `${y}px`;
+        boba.style.opacity = Math.max(0, 0.9 - age / 850);
+
+        if (age < 850) {
+          requestAnimationFrame(fall);
+        } else {
+          boba.remove();
+        }
+      }
+
+      requestAnimationFrame(fall);
+    });
+  </script>
+</body>
+</html>
